@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(rm *)",
+      "Bash(rmdir *)",
+      "Bash(unlink *)",
+      "Bash(shred *)",
+      "Bash(git clean *)",
+      "Bash(git push *)",
+      "Bash(mail *)",
+      "Bash(sendmail *)",
+      "Bash(scp *)",
+      "Bash(stripe *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/tomeru.py\""
+          }
+        ]
+      }
+    ]
+  }
+}
